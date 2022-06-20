@@ -1,0 +1,7 @@
+- [x] Create basic seL4/CAmkES build system
+- [x] Create basic seL4/CAmkES applications (i.e. hello-world, printer)
+- [x] Create CI/CD pipeline with build and test stage
+- [ ] Get RPi4 to boot with hello-world image
+- [ ] Add boot from TFTP
+- [ ] Add RPi4 integration in CI/CD
+- [ ] Add GPIO application for RPi4
