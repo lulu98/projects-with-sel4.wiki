@@ -4,4 +4,5 @@
 - [ ] Get RPi4 to boot with hello-world image
 - [ ] Add boot from TFTP
 - [ ] Add RPi4 integration in CI/CD
+- [ ] Add Wiki pages
 - [ ] Add GPIO application for RPi4
