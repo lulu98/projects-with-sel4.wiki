@@ -56,3 +56,43 @@ uart_2ndstage=1
 enable_uart=1
 kernel=u-boot.bin
 ```
+
+### Boot script
+
+We use a boot script `boot.scr` to tell U-Boot where to get the executable from, i.e. either from the SD card itself or via TFTP.
+
+#### SD card boot
+
+Content of `boot.cmd`:
+
+```bash
+fatload mmc 0 0x10000000 os_image.bin
+bootefi 0x10000000
+```
+
+Create `boot.scr` for 64-bit platform from `boot.cmd` file:
+
+```bash
+mkimage -A arm64 -T script -C none -n "Boot script" -d "boot.cmd" boot.scr
+```
+
+#### TFTP Boot
+
+Content of `boot.cmd`:
+
+```bash
+setenv serverip <ip-address-of-server>
+dhcp 0x10000000
+bootefi 0x10000000
+```
+
+Create `boot.scr` for 64-bit platform from `boot.cmd` file:
+
+```bash
+mkimage -A arm64 -T script -C none -n "Boot script" -d "boot.cmd" boot.scr
+```
+
+## seL4 kernel image
+
+The `boot.scr` file specifies the address the kernel image will be loaded in RAM and starts the kernel from this address. The kernel image
+represents the seL4 microkernel as well as the application that runs on top of the kernel. In this project, the kernel image is called `os_image.bin`.
