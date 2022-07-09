@@ -2,7 +2,7 @@
 
 - [[Project Timeline|Timeline]]
 - [[Project Structure| Project Structure]]
-- [[CI/CD|CICD]]
+- [[CI/CD|CI CD]]
 - [[Development Process|Development Process]]
 - [[TFTP Boot|TFTP Boot]]
 - RPi4:
