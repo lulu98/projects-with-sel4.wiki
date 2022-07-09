@@ -96,3 +96,33 @@ mkimage -A arm64 -T script -C none -n "Boot script" -d "boot.cmd" boot.scr
 
 The `boot.scr` file specifies the address the kernel image will be loaded in RAM and starts the kernel from this address. The kernel image
 represents the seL4 microkernel as well as the application that runs on top of the kernel. In this project, the kernel image is called `os_image.bin`.
+
+## SD card layout
+
+All the boot files can be copied to the root folder of the SD card. The SD card must FAT32 formatted (you can use gparted for formatting). The directory structure of the SD card is as follows:
+
+```bash
+|__ start4.elf
+|__ fixup4.dat
+|__ bcm2711-rpi-4-b.dtb
+|__ u-boot.bin
+|__ boot.scr
+|__ os_image.bin
+```
+
+## Boot sequence
+
+At power-up, the CPU is offline and a small RISC core on the GPU boots the SoC. Thus, most of the boot components are run on the GPU instead
+of the CPU. The RPi4 offers different boot modes to boot from, e.g. USB, SD, SPI, Flash (GPIO). The according boot mode is determined by the
+OTP (one-time programmable) memory and whether ROM finds the FSBL bootcode.bin in one of the boot sources listed in the OTP memory. It probes
+the list of boot mediums until it finds the according file. It starts with the SD, NAND, SPI and USB.
+
+The following boot order holds for the Raspberry Pi 4:
+
+1. First stage bootloader (FSBL) - ROM code: On-chip ROM code mounts the FAT32 partition on the SD card so that the second stage bootloader can be accessed. It is programmed on the SoC during manufacture and can not be reprogrammed by the user. The FSBL loads stage 2 in the L2 cache.
+
+(2. Second stage bootloader (SSBL) - `bootcode.bin`: SSBL retrieves the GPU firmware from the SD card, program the firmware and starts the GPU. In earlier versions of RPi there was also a third stage bootloader (loader.bin) that is no longer required. The Raspberry Pi 4 has an SPI-attached EEPROM (4MBits/512KB), which contains code to boot up the system and replaces `bootcode.bin` previously found in the boot partition of the SD card.)
+
+3. GPU firmware - `start4.elf`: This file allows the GPU to start the CPU. An additional file, `fixup4.dat` is used to configure the SDRAM partition between the GPU and the CPU. At this point, the CPU is released from reset and execution is transferred over.
+
+4. User code: This can be any number of binaries. By default, it is the Linux kernel (kernel.img), but it can also be another bootloader (e.g. U-Boot) or a bare-metal application. `start4.elf` loads `kernel.img` and reads `config.txt`, `cmdline.txt`, `bcm2xxx.dtb`. The kernel kernel.img is then run on the ARM cores.
