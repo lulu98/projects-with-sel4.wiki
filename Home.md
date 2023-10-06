@@ -1,6 +1,7 @@
 # Outline
 
 - [[Project Timeline|Timeline]]
+- [[Tutorial|Tutorial]]
 - [[Development Process|Development Process]]
 - [[Project Structure|Project Structure]]
 - [[Applications|Applications]]
