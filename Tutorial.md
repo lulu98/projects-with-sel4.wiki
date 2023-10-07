@@ -23,6 +23,8 @@ BUILD_APPS_PLATFORMS=(
 )
 ```
 
+This tells the build system to build the `hello-world` application for the `zynq7000` platform.
+
 2. Build the application:
 
 ```bash
@@ -88,5 +90,69 @@ CAmkES, refer to the following pointers:
 - [CapDL](https://docs.sel4.systems/projects/capdl/)
 
 ### `printer` app on `zynq7000`
+
+**Build Instructions:**
+
+1. Adapt the following lines in `.../src/build.sh` script:
+
+```bash
+BUILD_APPS_PLATFORMS=(
+    "printer zynq7000"
+)
+```
+
+This tells the build system to build the `printer` application for the `zynq7000` platform.
+
+2. Build the application:
+
+```bash
+./build.sh
+```
+
+**Execute instructions:**
+
+```bash
+cd .../src/build_printer_zynq7000
+./simulate
+```
+
+**Expected Output:**
+
+```bash
+1  ./simulate: qemu-system-arm -machine xilinx-zynq-a9  -nographic -serial null -serial mon:stdio -m size=1024M  -kernel images/capdl-loader-image-arm-zynq7000 
+2  ELF-loader started on CPU: ARM Ltd. Cortex-A9 r3p0
+3    paddr=[564000..78c6bf]
+4  No DTB passed in from boot loader.
+5  Looking for DTB in CPIO archive...found at 67aee4.
+6  Loaded DTB from 67aee4.
+7     paddr=[3c000..3efff]
+8  ELF-loading image 'kernel' to 0
+9    paddr=[0..3bfff]
+10   vaddr=[e0000000..e003bfff]
+11   virt_entry=e0000000
+12 ELF-loading image 'capdl-loader' to 3f000
+13   paddr=[3f000..167fff]
+14   vaddr=[10000..138fff]
+15   virt_entry=187f8
+16 Enabling MMU and paging
+17 Bootstrapping kernel
+18 Warning: Could not infer GIC interrupt target ID, assuming 0.
+19 available phys memory regions: 1
+20   [0..40000000]
+21 reserved virt address space regions: 4
+22   [e0000000..e003c000]
+23   [e003c000..e003ee47]
+24   [e003f000..e0168000]
+25   [ff000000..ff100000]
+26 Booting all finished, dropped to user space
+27 Component printer saying: My message.
+28 Component printer saying: My message.
+29 Component printer saying: My message.
+30 ...
+```
+
+Explanation to output:
+- Line 1-26: See explanation for `hello-world` application.
+- Line 27-30: output of `printer` application
 
 ## Development with Hardware Board
