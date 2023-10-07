@@ -11,7 +11,7 @@ The `Zynq 7000` ARM-based SoC family is one of the better supported QEMU
 emulation platforms. We use this QEMU emulation platform as a reference board to
 rapidly test our applications during development in case no hardware is available.
 
-### `hello-world` on `zynq7000`
+### `hello-world` app on `zynq7000`
 
 **Build Instructions:**
 
