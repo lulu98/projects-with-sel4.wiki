@@ -71,7 +71,7 @@ cd .../src/build_hello-world_zynq7000
 ```
 
 Explanation to output:
-- Line 1: The `simulate` script generates a QEMU command as stated in this line.
+- Line 1: The `simulate` script auto-generates a QEMU command as stated in this line. A short explanation: We use the ARM version of QEMU (`qemu-system-arm`) and specify to use the emulated machine `Xilinx Zynq Platform Baseboard for Cortex-A9` (`-machine xilinx-zynq-a9`) and further instruct the guest to have 1GiB (`-m size=1024M`) of RAM. Furthermore, QEMU shall use the terminal window and output on the current console (`-nographic -serial null -serial mon:stdio`). The seL4/CAmkES kernel-/user-space binary `images/capdl-loader-image-arm-zynq7000` is specified as the kernel image. For x86 platforms the kernel (passed with `-kernel`) and CapDL loader image (passed with `-initrd`) are separate binaries. For more information about QEMU, consult the [official wiki](https://wiki.qemu.org/Main_Page) or the man pages.
 - Line 2-16: The `elfloader` is responsible for preparing the hardware for seL4
 on ARM and RISC-V. It loads the kernel and user image (capdl loader) from an
 embedded CPIO archive, initialises secondary cores (if SMP is enabled), and sets
