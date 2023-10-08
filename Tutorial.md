@@ -157,6 +157,19 @@ Explanation to output:
 
 ## Development with Hardware Board
 
+### Hardware Setup
+
+**High-Level Overview:**
+
+![hardware_setup](https://github.com/lulu98/projects-with-sel4/assets/38331955/c4e19769-60b7-4a90-a017-9c45c6461309)
+
+- `Laptop/PC`: Development host
+- `RPi4`: Raspberry Pi 4 Model B hardware board (target machine).
+- `CP2102`: The CP2102 USB-to-TTL adapter is used for console output through UART.
+- `RJ45`: Ethernet cable that connects PC with hardware board to exchange files over TFTP/DHCP.
+- `USB-C`: connect to power outlet in the wall or simply plug the cable into an ordinary USB port on the PC to power up the board
+- `µSD`: microSD card slot -> insert an SD card that stores important (boot) files in non-volatile flash memory
+
 ### `hello-world` app on `rpi4`
 
 **Build Instructions:**
