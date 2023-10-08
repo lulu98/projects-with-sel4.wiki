@@ -157,6 +157,8 @@ Explanation to output:
 
 ## Development with Hardware Board
 
+Now we finally come to the fun part of the tutorial and use the actual hardware. Due to availability and general support in the seL4 microkernel itself, I chose to use the Raspberry Pi 4 Model B, abbreviated with `RPi4`. Although QEMU is nice, if there is no emulation available for a specific board, sooner or later you have to work with the actual hardware. The following text should provide a step-by-step guide to get acquainted with the hardware and help you to setup an efficient working environment.
+
 ### (High-Level) Hardware Setup
 
 ![hardware_setup](https://github.com/lulu98/projects-with-sel4/assets/38331955/c4e19769-60b7-4a90-a017-9c45c6461309)
@@ -216,7 +218,7 @@ This tells the build system to build the `hello-world` application for the `rpi4
 
 #### SD Boot
 
-TODO: describe how with automate script
+TODO: describe how SD card boot manual and with automate script
 
 **Preparation:**
 
