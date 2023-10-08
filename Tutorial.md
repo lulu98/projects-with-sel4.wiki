@@ -174,11 +174,15 @@ A good idea when starting to prepare a development setup for a specific hardware
 
 **Hardware Setup:**
 
-I use the CP2102 USB-to-TTL converter to provide a console for the RPi4. Other similar adapters can also be used, the general idea is the same for all of these adapters. More information on how to connect this specific helper circuit to the RPi4 can be found under [this link](https://www.seeedstudio.com/blog/2020/07/08/how-to-use-a-cp2102-usb-to-serial-converter-to-log-in-to-your-raspberry-pi-m/). For good measure, I also included the most relevant graphic below:
+The RPi4 has in total 40 GPIO pins that allows external peripherals to interface with the processor. A console is implemented through the UART pins of the RPi4 as can be seen in the following graphic taken from [here](https://learn.sparkfun.com/tutorials/introduction-to-the-raspberry-pi-gpio-and-physical-computing/gpio-pins-overview):
+
+![image](https://github.com/lulu98/projects-with-sel4/assets/38331955/6f92abbe-d750-466e-be22-a7ba78cb7866)
+
+I use the CP2102 USB-to-TTL converter to provide a console for the RPi4. Other similar adapters can also be used, but the general idea is the same for all of these adapters. More information on how to connect this specific helper circuit to the RPi4 can be found under [this link](https://www.seeedstudio.com/blog/2020/07/08/how-to-use-a-cp2102-usb-to-serial-converter-to-log-in-to-your-raspberry-pi-m/). For good measure, I also included the most relevant graphic below:
 
 ![image](https://github.com/lulu98/projects-with-sel4/assets/38331955/16d18c2f-3478-401e-bf92-0afe0f522a0f)
 
-What is important to understand is that we connect the data lines (`RX`,`TX`) and the ground pin (`GND`) with the corresponding pins on the GPIO pins on the RPi4 (beware: RX and TX lines cross). The USB end of the CP2102 can hooked into an ordinary USB port on the PC. If everything was hooked up properly, we should now be able to receive console output from the RPi4 on a local terminal window on the PC.
+What is important to understand is that we connect the data lines (`RX`,`TX`) and the ground pin (`GND`) with the corresponding GPIO pins on the RPi4 (beware: `RX` and `TX` lines cross). The USB end of the CP2102 can be hooked into an ordinary USB port on the PC. If everything was hooked up properly, we should now be able to receive console output from the RPi4 on a local terminal window on the PC.
 
 **Console Test:**
 
