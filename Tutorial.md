@@ -156,3 +156,23 @@ Explanation to output:
 - Line 27-30: output of `printer` application
 
 ## Development with Hardware Board
+
+### `hello-world` app on `rpi4`
+
+**Build Instructions:**
+
+1. Adapt the following lines in `.../src/build.sh` script:
+
+```bash
+BUILD_APPS_PLATFORMS=(
+    "hello-world rpi4"
+)
+```
+
+This tells the build system to build the `hello-world` application for the `rpi4` platform.
+
+2. Build the application:
+
+```bash
+./build.sh
+```
