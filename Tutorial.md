@@ -159,6 +159,17 @@ Explanation to output:
 
 Now we finally come to the fun part of the tutorial and use the actual hardware. Due to availability and general support in the seL4 microkernel itself, I chose to use the Raspberry Pi 4 Model B, abbreviated with `RPi4`. Although QEMU is nice, if there is no emulation available for a specific board, sooner or later you have to work with the actual hardware. The following text should provide a step-by-step guide to get acquainted with the hardware and help you to setup an efficient working environment.
 
+### Equipment (Prerequisites)
+
+To continue with the tutorial, you need at minimum the following hardware components:
+
+- laptop or desktop PC
+- Raspberry Pi 4 Model B
+- microSD card
+- RJ45/Ethernet cable
+- USB-to-UART adapter (e.g. CP2102)
+- power cable
+
 ### (High-Level) Hardware Setup
 
 ![hardware_setup](https://github.com/lulu98/projects-with-sel4/assets/38331955/c4e19769-60b7-4a90-a017-9c45c6461309)
