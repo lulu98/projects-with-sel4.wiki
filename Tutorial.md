@@ -71,7 +71,7 @@ cd .../src/build_hello-world_zynq7000
 ```
 
 Explanation to output:
-- Line 1: The `simulate` script auto-generates a QEMU command as stated in this line. A short explanation: We use the ARM version of QEMU (`qemu-system-arm`) and specify to use the emulated machine `Xilinx Zynq Platform Baseboard for Cortex-A9` (`-machine xilinx-zynq-a9`) and further instruct the guest to have 1GiB (`-m size=1024M`) of RAM. Furthermore, QEMU shall use the terminal window and output on the current console (`-nographic -serial null -serial mon:stdio`). The seL4/CAmkES kernel-/user-space binary `images/capdl-loader-image-arm-zynq7000` is specified as the kernel image. For x86 platforms the kernel (passed with `-kernel`) and CapDL loader image (passed with `-initrd`) are separate binaries. For more information about QEMU, consult the [official wiki](https://wiki.qemu.org/Main_Page) or the man pages.
+- Line 1: The `simulate` script auto-generates a QEMU command as stated in this line. A short explanation: We use the ARM version of QEMU (`qemu-system-arm`) and specify to use the emulated machine `Xilinx Zynq Platform Baseboard for Cortex-A9` (`-machine xilinx-zynq-a9`) and further instruct the guest to have 1GiB (`-m size=1024M`) of RAM. Furthermore, QEMU shall use the terminal window and output on the current console (`-nographic -serial null -serial mon:stdio`). The seL4/CAmkES kernel-/user-space binary `images/capdl-loader-image-arm-zynq7000` is specified as the kernel image (`-kernel images/capdl-loader-image-arm-zynq7000`). For x86 platforms the kernel (passed with `-kernel`) and CapDL loader image (passed with `-initrd`) are separate binaries. For more information about QEMU, consult the [official wiki](https://wiki.qemu.org/Main_Page) or the man pages.
 - Line 2-16: The `elfloader` is responsible for preparing the hardware for seL4
 on ARM and RISC-V. It loads the kernel and user image (capdl loader) from an
 embedded CPIO archive, initialises secondary cores (if SMP is enabled), and sets
@@ -157,9 +157,7 @@ Explanation to output:
 
 ## Development with Hardware Board
 
-### Hardware Setup
-
-**High-Level Overview:**
+### (High-Level) Hardware Setup
 
 ![hardware_setup](https://github.com/lulu98/projects-with-sel4/assets/38331955/c4e19769-60b7-4a90-a017-9c45c6461309)
 
@@ -169,6 +167,28 @@ Explanation to output:
 - `RJ45`: Ethernet cable that connects PC with hardware board to exchange files over TFTP/DHCP.
 - `USB-C`: connect to power outlet in the wall or simply plug the cable into an ordinary USB port on the PC to power up the board
 - `µSD`: microSD card slot -> insert an SD card that stores important (boot) files in non-volatile flash memory
+
+### Console
+
+A good idea when starting to prepare a development setup for a specific hardware board is to test whether the board can write on the local console. Without any textual output, it is almost impossible to work with an embedded board. This steps help to verify whether the console works for the RPi4.
+
+**Hardware Setup:**
+
+I use the CP2102 USB-to-TTL converter to provide a console for the RPi4. Other similar adapters can also be used, the general idea is the same for all of these adapters. More information on how to connect this specific helper circuit to the RPi4 can be found under [this link](https://www.seeedstudio.com/blog/2020/07/08/how-to-use-a-cp2102-usb-to-serial-converter-to-log-in-to-your-raspberry-pi-m/). For good measure, I also included the most relevant graphic below:
+
+![image](https://github.com/lulu98/projects-with-sel4/assets/38331955/16d18c2f-3478-401e-bf92-0afe0f522a0f)
+
+What is important to understand is that we connect the data lines (`RX`,`TX`) and the ground pin (`GND`) with the corresponding pins on the GPIO pins on the RPi4 (beware: RX and TX lines cross). The USB end of the CP2102 can hooked into an ordinary USB port on the PC. If everything was hooked up properly, we should now be able to receive console output from the RPi4 on a local terminal window on the PC.
+
+**Console Test:**
+
+To verify the console setup, we quickly test whether everything was setup correctly.
+
+TODO: describe with picocom and normal boot without any files
+
+### Boot Files
+
+TODO: simply load boot files on SD card and get into U-Boot
 
 ### `hello-world` app on `rpi4`
 
@@ -189,3 +209,21 @@ This tells the build system to build the `hello-world` application for the `rpi4
 ```bash
 ./build.sh
 ```
+
+#### SD Boot
+
+TODO: describe how with automate script
+
+**Preparation:**
+
+#### TFTP Boot
+
+TODO: describe advantage, explain DHCP/TFTP setup, do manual work-through, then automated script
+
+**Hardware Setup:**
+
+**Preparation:**
+
+## Summary
+
+TODO: have done both virtualized and RPi4, normal SD card boot, TFTP boot
