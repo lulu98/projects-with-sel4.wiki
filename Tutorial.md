@@ -174,7 +174,7 @@ A good idea when starting to prepare a development setup for a specific hardware
 
 **Hardware Setup:**
 
-The RPi4 has in total 40 GPIO pins that allows external peripherals to interface with the processor. A console is implemented through the UART pins of the RPi4 as can be seen in the following graphic taken from [here](https://learn.sparkfun.com/tutorials/introduction-to-the-raspberry-pi-gpio-and-physical-computing/gpio-pins-overview):
+The RPi4 has in total 40 GPIO pins that allows external peripherals to interface with the processor. A console is implemented through the UART pins (`GPIO 14 (TXD)`,`GPIO 15 (RXD)`) of the RPi4 as can be seen in the following graphic taken from [here](https://learn.sparkfun.com/tutorials/introduction-to-the-raspberry-pi-gpio-and-physical-computing/gpio-pins-overview):
 
 ![image](https://github.com/lulu98/projects-with-sel4/assets/38331955/6f92abbe-d750-466e-be22-a7ba78cb7866)
 
