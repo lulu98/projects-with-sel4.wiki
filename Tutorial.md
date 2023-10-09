@@ -271,7 +271,24 @@ In case you do not see the above output, there is something wrong with your setu
 
 **U-Boot:**
 
-TODO:
+TODO
+
+```bash
+...
+U-Boot 2020.01-gea7ab14e67 (Nov 24 2020 - 21:22:28 +0100)
+
+DRAM:  3.9 GiB
+RPI 4 Model B (0xd03114)
+MMC:   mmcnr@7e300000: 1, emmc2@7e340000: 0
+Loading Environment from FAT... *** Warning - bad CRC, using default environment
+
+In:    serial
+Out:   serial
+Err:   serial
+Net:   eth0: ethernet@7d580000
+Hit any key to stop autoboot:  0 
+U-Boot>
+```
 
 ### `hello-world` app on `rpi4`
 
