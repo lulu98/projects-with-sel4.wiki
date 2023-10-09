@@ -199,13 +199,55 @@ What is important to understand is that we connect the data lines (`RX`,`TX`) an
 
 **Console Test:**
 
-To verify the console setup, we quickly test whether everything was setup correctly.
+To verify the console setup, we quickly test whether everything is working properly. We use the `picocom` utility as terminal emulation program to provide a console for our target board. When hooking the CP2102 USB-to-TTL adapter up as described between the PC and the RPi4, you should be able to see the following output when executing the `picocom` command:
 
-TODO: describe with picocom and normal boot without any files
+```bash
+$ sudo picocom -b 115200 /dev/ttyUSB0
+picocom v3.1
 
-### Boot Files
+port is        : /dev/ttyUSB0
+flowcontrol    : none
+baudrate is    : 115200
+parity is      : none
+databits are   : 8
+stopbits are   : 1
+escape is      : C-a
+local echo is  : no
+noinit is      : no
+noreset is     : no
+hangup is      : no
+nolock is      : no
+send_cmd is    : sz -vv
+receive_cmd is : rz -vv -E
+imap is        : 
+omap is        : 
+emap is        : crcrlf,delbs,
+logfile is     : none
+initstring     : none
+exit_after is  : not set
+exit is        : no
 
-TODO: simply load boot files on SD card and get into U-Boot
+Type [C-a] [C-h] to see available commands
+Terminal ready
+```
+
+This is the normal `picocom` welcome screen. If you would power up the board in the current state by plugging in the power cord, the board would not print any output. The RPi4 board requires several boot files on a flash device, e.g. a microSD card.
+
+**(micro)SD card preparation:**
+
+Modern laptops/PCs typically have a microSD card slot, where our microSD card can be inserted. Before being able to boot the RPi4, we first need to properly prepare the microSD card:
+
+1. Formatting the microSD card: The first step in preparing the microSD card is to wipe/erase all existing data from the flash device and format the card as a `FAT32` partition. The `gparted` utility is a common Linux tool to format a flash device through a GUI. 
+
+2. Flashing the microSD card: The next step is to copy the required files to the microSD card.
+
+**Boot Files:**
+
+TODO: simply load boot files on SD card
+
+**U-Boot:**
+
+TODO:
 
 ### `hello-world` app on `rpi4`
 
