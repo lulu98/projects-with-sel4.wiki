@@ -243,7 +243,31 @@ Modern laptops/PCs typically have a microSD card slot, where our microSD card ca
 
 **Boot Files:**
 
-TODO: simply load boot files on SD card
+The RPi4 requires several official boot files that are described in [[RPi4 Boot Files|RPi4 Boot Files]] and must be copied onto the microSD card. Therefore, copy the following files from `.../resources/rpi4/` to the microSD card:
+
+- `bcm2711-rpi-4-b.dtb`
+- `fixup4.dat`
+- `start4.elf`
+- `config.txt`
+
+You can now insert the flashed microSD card onto the corresponding slot on the RPi4 board, start `picocom` in a separate terminal and power up the board. The board should now print the following output:
+
+```bash
+...
+Initialising SDRAM 'Micron' 32Gb x2 total-size: 64 Gbit 3200
+recover4.elf not found
+recovery.elf not found
+Read start4.elf bytes  2212384 hnd 0x0000000b hash bf07104c7821ae07
+Read fixup4.dat bytes     5421 hnd 0x0000000a hash 4e7be95384e3e746
+0x00d03114 0x00000000 0x0000001f
+MEM GPU: 76 ARM: 948 TOTAL: 1024
+FIXUP src: 128 256 dst: 948 1024
+Starting start4.elf @ 0xfec00200
+```
+
+This is the output of the board-specific boot files (primary bootloaders). But this is pretty much everything that is printed on the screen for now. What you might already noticed is that the status LED on the RPi4 blinks constantly. The board is in a pending state. What is needed next is a (secondary) bootloader, we use `U-Boot`.  
+
+In case you do not see the above output, there is something wrong with your setup. It can very easily happen that the cables might not be properly connected. In any case, make sure that you get console output working properly for your board, otherwise you can not proceed.
 
 **U-Boot:**
 
