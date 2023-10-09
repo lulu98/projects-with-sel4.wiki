@@ -271,7 +271,7 @@ In case you do not see the above output, there is something wrong with your setu
 
 **U-Boot:**
 
-TODO
+We use `U-Boot` as our main bootloader that will later load the seL4 microkernel. We have a pre-compiled U-Boot binary in `.../resources/rpi4/u-boot.bin` that we will copy on our microSD card in addition to the board-specific boot files. If you want more information on how the binary was generated, you can find more information in [[RPi4 Boot Files|RPi4 Boot Files]]. After preparing the microSD card properly, you can power up the board and get the following output:
 
 ```bash
 ...
@@ -289,6 +289,8 @@ Net:   eth0: ethernet@7d580000
 Hit any key to stop autoboot:  0 
 U-Boot>
 ```
+
+You get greeted with a welcome message about the U-Boot version. Since we have no further files on our microSD card, there is no use to autoboot at the moment. If you interrupt the autoboot sequence, you fall into the U-Boot command line. You can enter U-Boot commands to interact with U-Boot. To proceed we now need the kernel image and the CapDL loader app on our microSD card.
 
 ### `hello-world` app on `rpi4`
 
