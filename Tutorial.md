@@ -312,11 +312,82 @@ This tells the build system to build the `hello-world` application for the `rpi4
 ./build.sh
 ```
 
+As a result the kernel and CapDL loader image `capdl-loader-image-arm-bcm2711` will be available in `.../src/build_hello-world_rpi4/images/`.
+
 #### SD Boot
 
-TODO: describe how SD card boot manual and with automate script
-
 **Preparation:**
+
+Copy the `.../src/build_hello-world_rpi4/images/capdl-loader-image-arm-bcm2711` image onto the microSD card and rename it to `os_image.bin` for easier handling.
+
+**Manual Boot:**
+
+```bash
+...
+U-Boot> fatload mmc 0 0x10000000 os_image.bin
+2596796 bytes read in 186 ms (13.3 MiB/s)
+U-Boot> bootefi 0x10000000
+
+ELF-loader started on CPU: ARM Ltd. Cortex-A72 r0p3
+  paddr=[39cca000..ffffffffffffffff]
+  dtb=7f00000
+Looking for DTB in CPIO archive...found at 39e13668.
+Loaded DTB from 39e13668.
+   paddr=[23f000..245fff]
+ELF-loading image 'kernel' to 0
+  paddr=[0..23efff]
+  vaddr=[ffffff8000000000..ffffff800023efff]
+  virt_entry=ffffff8000000000
+ELF-loading image 'capdl-loader' to 246000
+  paddr=[246000..3cefff]
+  vaddr=[400000..588fff]
+  virt_entry=408e78
+Enabling MMU and paging
+Jumping to kernel-image entry point...
+
+Bootstrapping kernel
+available phys memory regions: 1
+  [0..8000000]
+reserved virt address space regions: 3
+  [ffffff8000000000..ffffff800023f000]
+  [ffffff800023f000..ffffff80002454f4]
+  [ffffff8000246000..ffffff80003cf000]
+Booting all finished, dropped to user space
+Hello CAmkES World
+```
+
+We now power up the target board and drop into the U-Boot command line. So far nothing new. Since we have the `os_image.bin` image on the microSD card now, we can now start our kernel image through the command line. We first load the `os_image.bin` image at location `0x10000000` from a FAT filesystem of our microSD card into memory (U-Boot command `fatload ...`). Then we launch our loaded kernel image that is located at `0x10000000` in memory (U-Boot command `bootefi`). Afterwards the seL4 kernel and our application are started as we saw in the QEMU case.
+
+**Automated Boot:**
+
+Always dropping into the U-Boot command line to manually load and execute the binary image is unnecessarily complicated. U-Boot allows to automate this process through a boot script (`boot.scr`). We basically enter the commands we would enter on the U-Boot command line into a `boot.cmd` file and transform it into the `boot.scr` binary file as described in [[RPi4 Boot Files|RPi4 Boot Files]]. U-Boot loads this file during bootup if available and executes the corresponding commands.  
+
+If you don't want to generate the `boot.scr` file yourself, you can load the boot script in `.../resources/rpi4/sd_boot/` onto the microSD card. This time when booting the board, you should receive the following output:
+
+```bash
+...
+Hit any key to stop autoboot:  0 
+switch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+Found U-Boot script /boot.scr
+129 bytes read in 16 ms (7.8 KiB/s)
+## Executing script at 02400000
+2596796 bytes read in 186 ms (13.3 MiB/s)
+Card did not respond to voltage select!
+Scanning disk mmcnr@7e300000.blk...
+Disk mmcnr@7e300000.blk not ready
+Scanning disk emmc2@7e340000.blk...
+Found 2 disks
+
+ELF-loader started on CPU: ARM Ltd. Cortex-A72 r0p3
+  paddr=[39cc9000..ffffffffffffffff]
+  dtb=7f00000
+Looking for DTB in CPIO archive...found at 39e12668.
+...
+```
+
+As you can see this time we do not drop into the U-Boot command line but U-Boot finds our `boot.scr` script and executes the corresponding U-Boot commands. As a result, we get our expected output.
 
 #### TFTP Boot
 
