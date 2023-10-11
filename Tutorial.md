@@ -393,9 +393,85 @@ As you can see this time we do not drop into the U-Boot command line but U-Boot 
 
 TODO: describe advantage, explain DHCP/TFTP setup, do manual work-through, then automated script
 
-**Hardware Setup:**
+**Host Configuration:**
 
-**Preparation:**
+1. Set up a TFTP server according to [[TFTP Boot|TFTP Boot]]. Don't forget to copy `.../src/build_hello-world_rpi4/images/capdl-loader-image-arm-bcm2711` to TFTP directory and rename it to `os_image.bin`.
+
+2. Add `192.168.137.1` server ip address on the ethernet port that is connected to the board:
+
+```bash
+sudo ip addr add 192.168.137.1/24 dev <eth-port>
+```
+
+3. Configure a DHCP server to hand out IP addresses to a DHCP client and configure the TFTP/BOOTP options to hand out our kernel binary `os_image.bin` through TFTP:
+
+```bash
+sudo dnsmasq -p 0 -i <eth-port> -F 192.168.137.50,192.168.137.100,255.255.255.0 -M os_image.bin
+```
+
+We disable DNS function (`-p 0`), listen only on the `<eth-port>` (`-i <eth-port>`), enable the DHCP server to hand out ip addresses to a DHCP client between `192.168.137.50` and `192.168.137.100` (`-F ...`) and set the BOOTP/TFTP options to be returned by the DHCP server, more precisely the `os_image.bin` filename for network boot (`-M os_image.bin`). 
+
+4. Plug ethernet cable between laptop and RPi4 in order to allow network packets to be transmitted between host and target.
+
+**Manual Boot:**
+
+```bash
+...
+U-Boot> setenv serverip 192.168.137.1
+U-Boot> dhcp 0x10000000
+BOOTP broadcast 1
+BOOTP broadcast 2
+BOOTP broadcast 3
+BOOTP broadcast 4
+DHCP client bound to address 192.168.137.90 (3022 ms)
+Using ethernet@7d580000 device
+TFTP from server 192.168.137.1; our IP address is 192.168.137.90
+Filename 'os_image.bin'.
+Load address: 0x10000000
+Loading: #########################T ##############################T ##########
+	 ##################T ###############################################
+	 ###############################################
+	 162.1 KiB/s
+done
+Bytes transferred = 2596796 (279fbc hex)
+U-Boot> bootefi 0x10000000
+Card did not respond to voltage select!
+Scanning disk mmcnr@7e300000.blk...
+Disk mmcnr@7e300000.blk not ready
+Scanning disk emmc2@7e340000.blk...
+Found 2 disks
+
+ELF-loader started on CPU: ARM Ltd. Cortex-A72 r0p3
+  paddr=[39cca000..ffffffffffffffff]
+  dtb=7f00000
+Looking for DTB in CPIO archive...found at 39e13668.
+Loaded DTB from 39e13668.
+   paddr=[23f000..245fff]
+ELF-loading image 'kernel' to 0
+  paddr=[0..23efff]
+  vaddr=[ffffff8000000000..ffffff800023efff]
+  virt_entry=ffffff8000000000
+ELF-loading image 'capdl-loader' to 246000
+  paddr=[246000..3cefff]
+  vaddr=[400000..588fff]
+  virt_entry=408e78
+Enabling MMU and paging
+Jumping to kernel-image entry point...
+
+Bootstrapping kernel
+available phys memory regions: 1
+  [0..8000000]
+reserved virt address space regions: 3
+  [ffffff8000000000..ffffff800023f000]
+  [ffffff800023f000..ffffff80002454f4]
+  [ffffff8000246000..ffffff80003cf000]
+Booting all finished, dropped to user space
+Hello CAmkES World
+```
+
+**Automatic Boot:**
+
+
 
 ## Summary
 
