@@ -445,33 +445,50 @@ ELF-loader started on CPU: ARM Ltd. Cortex-A72 r0p3
   paddr=[39cca000..ffffffffffffffff]
   dtb=7f00000
 Looking for DTB in CPIO archive...found at 39e13668.
-Loaded DTB from 39e13668.
-   paddr=[23f000..245fff]
-ELF-loading image 'kernel' to 0
-  paddr=[0..23efff]
-  vaddr=[ffffff8000000000..ffffff800023efff]
-  virt_entry=ffffff8000000000
-ELF-loading image 'capdl-loader' to 246000
-  paddr=[246000..3cefff]
-  vaddr=[400000..588fff]
-  virt_entry=408e78
-Enabling MMU and paging
-Jumping to kernel-image entry point...
-
-Bootstrapping kernel
-available phys memory regions: 1
-  [0..8000000]
-reserved virt address space regions: 3
-  [ffffff8000000000..ffffff800023f000]
-  [ffffff800023f000..ffffff80002454f4]
-  [ffffff8000246000..ffffff80003cf000]
-Booting all finished, dropped to user space
-Hello CAmkES World
+...
 ```
 
 **Automatic Boot:**
 
+Similar to the microSD card boot, we can also create a boot script for the TFTP boot. An exemplary boot script can be found under `.../resources/rpi4/tftp_boot/boot.scr`. Copy this file onto the microSD card and power up the board. You should receive the following output:
 
+```bash
+...
+Hit any key to stop autoboot:  0 
+switch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+Found U-Boot script /boot.scr
+137 bytes read in 16 ms (7.8 KiB/s)
+## Executing script at 02400000
+ethernet@7d580000 Waiting for PHY auto negotiation to complete... done
+BOOTP broadcast 1
+BOOTP broadcast 2
+DHCP client bound to address 192.168.137.90 (267 ms)
+Using ethernet@7d580000 device
+TFTP from server 192.168.137.1; our IP address is 192.168.137.90
+Filename 'os_image.bin'.
+Load address: 0x10000000
+Loading: #################################################################
+	 #################################################################
+	 ###############################################
+	 5.4 MiB/s
+done
+Bytes transferred = 2596796 (279fbc hex)
+Card did not respond to voltage select!
+Scanning disk mmcnr@7e300000.blk...
+Disk mmcnr@7e300000.blk not ready
+Scanning disk emmc2@7e340000.blk...
+Found 2 disks
+
+ELF-loader started on CPU: ARM Ltd. Cortex-A72 r0p3
+  paddr=[39cc9000..ffffffffffffffff]
+  dtb=7f00000
+Looking for DTB in CPIO archive...found at 39e12668.
+...
+```
+
+If we do not interrupt autoboot to drop into the U-Boot command line, U-Boot loads the `boot.scr` into memory and executes the commands as specified before. As a result, the board will automatically configure the `serverip`, contact the DHCP server and pull the `os_image.bin` binary from the host over TFTP. Afterwards, the usual boot sequence starts. 
 
 ## Summary
 
