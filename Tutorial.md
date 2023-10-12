@@ -510,4 +510,16 @@ If we do not interrupt autoboot to drop into the U-Boot command line, U-Boot loa
 
 ## Summary
 
-TODO
+If you completed the entire tutorial, you learned how to use our OS framework and set up an efficient development workflow for the RPi4 hardware board. We first introduced a virtualized development workflow based on QEMU. This is really handy if you have no access to any hardware board and simply want to test an ARM application, there is a high probability that the application will behave similar on a real ARM hardware board. Afterwards, we showed you step-by-step how to set up a development workflow for the RPi4 hardware board. It is always recommended to first do the manual boot cases during testing before using the automated boot scripts. When everything is setup, you can now really efficiently test your applications.
+
+## Where do you go from here?
+
+You can keep experimenting with the current version of the OS framework, but the functionality is quite limited as I simply wanted a practical project to showcase some common embedded development knowledge. Some ideas on how to proceed:
+
+- Add more applications or CAmkES components
+- Add another hardware board
+- Improve the CI/CD pipeline to include actual hardware boards instead of only the Zynq7000 case
+- Add a hardware debugger to the RPi4
+- ...
+
+Thank you for reading the tutorial. I hope it was helpful.
