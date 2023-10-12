@@ -7,11 +7,14 @@
 ## Development Details
 
 - [[Development Process|Development Process]]
-- [[Project Structure|Project Structure]]
-- [[Applications|Applications]]
 - [[Build, Test, Execute|Build, Test, Execute]]
 - [[CI/CD|CI CD]]
 - [[TFTP Boot|TFTP Boot]]
+
+## Project Details
+
+- [[Project Structure|Project Structure]]
+- [[Applications|Applications]]
 
 ## Hardware
 
