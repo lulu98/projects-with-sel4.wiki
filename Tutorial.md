@@ -391,7 +391,11 @@ As you can see this time we do not drop into the U-Boot command line but U-Boot 
 
 #### TFTP Boot
 
-TODO: describe advantage, explain DHCP/TFTP setup, do manual work-through, then automated script
+Although we are able to automate the boot flow through the boot script `boot.scr`, we still have one major bottleneck in our development workflow. Every time we want to update our kernel image `os_image.bin`, we have to flash our microSD card with the newly compiled binary first. This might be acceptable during our setup, but when repeatedly testing our application, this becomes a real overhead. To deal with this problem, we can use network boot through TFTP/BOOTP.
+
+**Concept:**
+
+Everytime our board starts up, we want to pull our `os_image.bin` from the host to the target board to cut development time. To realize this, we need to setup a DHCP and TFTP server on our host and configure it to pass the `os_image.bin` binary to the target board, which will be our DHCP/TFTP client. The DHCP server is used to hand out a dynamic IP address to the RPi4 (we could theoretically also give the board a static IP address, but DHCP provides a more flexible/scalable approach). The TFTP server runs as a daemon and listens for incoming requests to provide the necessary files to the RPi4.
 
 **Host Configuration:**
 
@@ -413,11 +417,23 @@ We disable DNS function (`-p 0`), listen only on the `<eth-port>` (`-i <eth-port
 
 4. Plug ethernet cable between laptop and RPi4 in order to allow network packets to be transmitted between host and target.
 
-**Manual Boot:**
+**Target configuration:**
+
+After setting up DHCP, TFTP and network interface on our host, we can power up our board and drop into the U-Boot command line. Before we can utilize the network boot, we configure U-Boot on the RPi4 as follows:
 
 ```bash
 ...
 U-Boot> setenv serverip 192.168.137.1
+```
+
+This sets the IP address of the host (`serverip`) which is running TFTP and NFS servers.
+
+**Manual Boot:**
+
+After manually configuring U-Boot for our target board, we can now execute the remote network boot as follows:
+
+```bash
+...
 U-Boot> dhcp 0x10000000
 BOOTP broadcast 1
 BOOTP broadcast 2
@@ -447,6 +463,8 @@ ELF-loader started on CPU: ARM Ltd. Cortex-A72 r0p3
 Looking for DTB in CPIO archive...found at 39e13668.
 ...
 ```
+
+We first instruct our board to contact the DHCP server on the host to hand out an IP address for the board and afterwards load the kernel image to address `0x10000000` (`dhcp 0x10000000`). This works because we configured the host correspondingly. Afterwards we launch the loaded binary from location `0x10000000` (`bootefi 0x10000000`). Afterwards, the usual boot sequence starts.
 
 **Automatic Boot:**
 
@@ -492,4 +510,4 @@ If we do not interrupt autoboot to drop into the U-Boot command line, U-Boot loa
 
 ## Summary
 
-TODO: have done both virtualized and RPi4, normal SD card boot, TFTP boot
+TODO
